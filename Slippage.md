@@ -12,7 +12,7 @@ For example, if you’re swapping tokens and expect to get 100 tokens, but due t
 
 ## How to Protect Yourself from Slippage?
 
-When swapping tokens on decentralized exchanges, slippage refers to the difference between the expected price of a trade and the price at which it is actually executed. High volatility or low liquidity can result in trades executing at less favorable prices. To protect yourself from slippage, you can specify a minimum amount of tokens you're willing to accept in a swap, known as the `amountOutMinimum`.
+High volatility or low liquidity can result in trades executing at less favorable prices. To protect yourself from slippage, you can specify a minimum amount of tokens you're willing to accept in a swap, known as the `amountOutMinimum`.
 
 This ensures that the transaction will only execute if the amount of tokens received is greater than or equal to this minimum. If the market price moves unfavorably and the received amount falls below the `amountOutMinimum`, the transaction will fail, preventing you from incurring a greater loss than you anticipated.
 
