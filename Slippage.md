@@ -10,3 +10,21 @@ Slippage occurs when the final price of a trade is different from the price you 
 
 For example, if you’re swapping tokens and expect to get 100 tokens, but due to slippage, you might end up receiving only 98 or 99 tokens. Slippage can happen because other users are making trades at the same time, or the market is volatile and moving quickly.
 
+## How to Protect Yourself from Slippage?
+
+When swapping tokens on decentralized exchanges, slippage refers to the difference between the expected price of a trade and the price at which it is actually executed. High volatility or low liquidity can result in trades executing at less favorable prices. To protect yourself from slippage, you can specify a minimum amount of tokens you're willing to accept in a swap, known as the `amountOutMinimum`.
+
+This ensures that the transaction will only execute if the amount of tokens received is greater than or equal to this minimum. If the market price moves unfavorably and the received amount falls below the `amountOutMinimum`, the transaction will fail, preventing you from incurring a greater loss than you anticipated.
+
+### Setting the Minimum Amount (amountOutMinimum)
+The `amountOutMinimum` is calculated by applying a slippage tolerance to the quoted amount of tokens you expect to receive from the trade. This gives you a buffer against unfavorable price movements.
+
+Formula to Calculate `amountOutMinimum`:
+```console
+amountOutMinimum = expectedAmount * (1 - slippage)
+```
+**Where:**
+* `expectedAmount` - The expected amount of tokens you'll receive based on the current exchange rate (quoted by the DEX)
+* `slippage` - The acceptable slippage tolerance, expressed as a percentage (e.g., for 1% slippage, use 0.01)
+
+## Practical Use in BNBPartyFactory:
