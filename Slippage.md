@@ -37,5 +37,17 @@ Suppose you're swapping 1 BNB for MEME tokens on a DEX, and you expect to receiv
 amountOutMinimum = 100 * (1 - 0.02) = 100 * 0.98 = 98 MEME tokens
 ```
 In this case, you'd set `amountOutMinimum` to 98 MEME tokens. If the trade executes and results in fewer than 98 MEME tokens, the transaction will revert, ensuring you don’t get a worse deal than you intended.
+```typescript
+// Typescript example
+import { ethers } from "ethers";
 
+const expectedAmount = ethers.parseUnits("100", 18); // 100 MEME tokens
+const slippageTolerance = 0.02; // 2% slippage
+
+// Calculate amountOutMinimum
+const amountOutMinimum = expectedAmount.mul(ethers.BigNumber.from(100).sub(ethers.BigNumber.from(slippageTolerance * 100))).div(100);
+
+console.log(`Amount Out Minimum: ${amountOutMinimum.toString()} MEME tokens`);
+
+```
 ## Practical Use in BNBPartyFactory:
