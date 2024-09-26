@@ -1,7 +1,6 @@
 When trading on a decentralized exchange **(DEX)** like **PancakeSwap V3**, it's important to understand how slippage and minimum output (minimumOut) affect your transactions. This page will explain what slippage is, how it works, and how you can calculate and set a minimum output amount to protect your trades.
 
 
-##
 
 ![what-is-slippage_body](https://github.com/user-attachments/assets/79e8bd1f-ad75-4fb0-872f-f80196d394f6)
 
