@@ -27,4 +27,14 @@ amountOutMinimum = expectedAmount * (1 - slippage)
 * `expectedAmount` - The expected amount of tokens you'll receive based on the current exchange rate (quoted by the DEX)
 * `slippage` - The acceptable slippage tolerance, expressed as a percentage (e.g., for 1% slippage, use 0.01)
 
+**Example:**
+Suppose you're swapping 1 BNB for MEME tokens on a DEX, and you expect to receive 100 MEME tokens. You want to protect yourself from a 2% price slippage.
+
+* `expectedAmount` - 100 MEME tokens (quoted by the exchange)
+* `slippage` - 2% or 0.02
+```console
+amountOutMinimum = 100 * (1 - 0.02) = 100 * 0.98 = 98 MEME tokens
+```
+In this case, you'd set `amountOutMinimum` to 98 MEME tokens. If the trade executes and results in fewer than 98 MEME tokens, the transaction will revert, ensuring you don’t get a worse deal than you intended.
+
 ## Practical Use in BNBPartyFactory:
