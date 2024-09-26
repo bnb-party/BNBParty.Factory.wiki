@@ -51,3 +51,69 @@ console.log(`Amount Out Minimum: ${amountOutMinimum.toString()} MEME tokens`);
 
 ```
 ## Practical Use in BNBPartyFactory:
+In the context of the **BNBPartyFactory**, understanding and implementing slippage management through the `amountOutMinimum` is crucial for ensuring that trades executed via the smart contract meet user expectations. Here’s how it works within the `joinParty` and `leaveParty` functions of the **BNBPartyFactory** contract:
+
+Here’s how to implement the slippage calculation and call the `joinParty` and `leaveParty` functions in **TypeScript**:
+
+#### Slippage Calculation Function
+```typescript
+import { ethers } from "ethers";
+
+// Function to calculate amountOutMinimum
+function calculateAmountOutMinimum(expectedAmount: ethers.BigNumber, slippageTolerance: number): ethers.BigNumber {
+    const slippageFactor = ethers.BigNumber.from((1 - slippageTolerance).toFixed(2).split('.')[1]);
+    return expectedAmount.mul(100 - slippageFactor.toNumber()).div(100);
+}
+```
+#### Calling joinParty
+```typescript
+async function joinParty(tokenOut: string, amountIn: ethers.BigNumber, slippageTolerance: number) {
+    const expectedAmount = await getExpectedAmount(tokenOut); // Implement this function to get expected amount
+    const amountOutMinimum = calculateAmountOutMinimum(expectedAmount, slippageTolerance);
+    
+    const params = {
+        tokenOut,
+        amountOutMinimum: amountOutMinimum.toString(),
+    };
+
+    const tx = await bnbPartyFactoryContract.joinParty(params.tokenOut, params.amountOutMinimum, {
+        value: amountIn, // BNB sent in the transaction
+    });
+
+    await tx.wait(); // Wait for the transaction to be mined
+    console.log(`Joined party and received a minimum of ${params.amountOutMinimum} tokens.`);
+}
+```
+
+#### Calling leaveParty
+```typescript
+async function leaveParty(tokenIn: string, amountIn: ethers.BigNumber, slippageTolerance: number) {
+    const expectedAmount = await getExpectedAmountForBNB(tokenIn); // Implement this function to get expected BNB amount
+    const amountOutMinimum = calculateAmountOutMinimum(expectedAmount, slippageTolerance);
+    
+    const params = {
+        tokenIn,
+        amountIn: amountIn.toString(),
+        amountOutMinimum: amountOutMinimum.toString(),
+    };
+
+    const tx = await bnbPartyFactoryContract.leaveParty(params.tokenIn, params.amountIn, params.amountOutMinimum);
+    await tx.wait(); // Wait for the transaction to be mined
+    console.log(`Left party and received a minimum of ${params.amountOutMinimum} BNB.`);
+}
+```
+#### Example Usage
+```typescript
+(async () => {
+    const tokenOutAddress = "0x..."; // Replace with actual token address
+    const tokenInAddress = "0x..."; // Replace with actual token address
+    const amountIn = ethers.utils.parseEther("1.0"); // 1 BNB
+    const slippageTolerance = 0.02; // 2%
+
+    await joinParty(tokenOutAddress, amountIn, slippageTolerance);
+    await leaveParty(tokenInAddress, ethers.utils.parseUnits("100", 18), slippageTolerance); // Assuming leaving 100 tokens
+})();
+```
+
+
+
