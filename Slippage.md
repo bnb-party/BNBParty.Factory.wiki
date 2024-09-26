@@ -28,6 +28,7 @@ amountOutMinimum = expectedAmount * (1 - slippage)
 * `slippage` - The acceptable slippage tolerance, expressed as a percentage (e.g., for 1% slippage, use 0.01)
 
 **Example:**
+
 Suppose you're swapping 1 BNB for MEME tokens on a DEX, and you expect to receive 100 MEME tokens. You want to protect yourself from a 2% price slippage.
 
 * `expectedAmount` - 100 MEME tokens (quoted by the exchange)
