@@ -114,6 +114,7 @@ async function leaveParty(tokenIn: string, amountIn: ethers.BigNumber, slippageT
     await leaveParty(tokenInAddress, ethers.utils.parseUnits("100", 18), slippageTolerance); // Assuming leaving 100 tokens
 })();
 ```
-
-
-
+### Notes:
+* Ensure you implement the `getExpectedAmount` and `getExpectedAmountForBNB` functions to retrieve the expected amounts from the DEX or contract logic.
+* Adjust the `ethers` and contract references as needed based on your project's setup.
+* Handle exceptions and errors in a real application for robustness.
